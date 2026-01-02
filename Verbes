@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Révision des verbes anglais</title>
+  <style>
+    body { font-family: Arial, sans-serif; background:#f4f4f4; margin:0; padding:20px; }
+    h1 { text-align:center; }
+    .container { display:flex; gap:20px; }
+    .verbs, .exercise { background:#fff; padding:20px; border-radius:8px; width:50%; }
+    ul { list-style:none; padding:0; }
+    li { padding:8px; cursor:pointer; border-bottom:1px solid #eee; }
+    li:hover { background:#eaeaea; }
+    select, input, button { margin-top:10px; padding:6px; width:100%; }
+    .result { margin-top:10px; font-weight:bold; }
+  </style>
+</head>
+<body>
+
+<h1>Révision des verbes anglais</h1>
+
+<div class="container">
+  <div class="verbs">
+    <h2>Verbes</h2>
+    <ul id="verbList"></ul>
+  </div>
+
+  <div class="exercise">
+    <h2>Exercice</h2>
+    <div id="exerciseContent">Clique sur un verbe pour commencer.</div>
+  </div>
+</div>
+
+<script>
+const verbs = [
+  { base: 'be', past: 'was' },
+  { base: 'have', past: 'had' },
+  { base: 'do', past: 'did' },
+  { base: 'say', past: 'said' },
+  { base: 'go', past: 'went' },
+  { base: 'get', past: 'got' },
+  { base: 'make', past: 'made' },
+  { base: 'know', past: 'knew' },
+  { base: 'think', past: 'thought' },
+  { base: 'take', past: 'took' },
+  { base: 'see', past: 'saw' },
+  { base: 'come', past: 'came' },
+  { base: 'want', past: 'wanted' },
+  { base: 'use', past: 'used' },
+  { base: 'find', past: 'found' },
+  { base: 'give', past: 'gave' },
+  { base: 'tell', past: 'told' },
+  { base: 'work', past: 'worked' },
+  { base: 'call', past: 'called' },
+  { base: 'try', past: 'tried' },
+  { base: 'ask', past: 'asked' },
+  { base: 'need', past: 'needed' },
+  { base: 'feel', past: 'felt' },
+  { base: 'become', past: 'became' },
+  { base: 'leave', past: 'left' }
+];
+
+const verbList = document.getElementById('verbList');
+const exerciseContent = document.getElementById('exerciseContent');
+
+verbs.forEach(verb => {
+  const li = document.createElement('li');
+  li.textContent = verb.base;
+  li.onclick = () => showExercise(verb);
+  verbList.appendChild(li);
+});
+
+function showExercise(verb) {
+  exerciseContent.innerHTML = `
+    <p><strong>Verbe :</strong> ${verb.base}</p>
+
+    <label>Temps :</label>
+    <select id="tense">
+      <option value="present">Présent simple</option>
+      <option value="past">Prétérit simple</option>
+    </select>
+
+    <label>Forme :</label>
+    <select id="form">
+      <option value="affirmative">Affirmative</option>
+      <option value="negative">Négative</option>
+      <option value="interrogative">Interrogative</option>
+    </select>
+
+    <p>Complète la phrase :</p>
+    <p id="sentence"></p>
+    <input type="text" id="answer" placeholder="Ta réponse">
+
+    <button onclick="checkAnswer('${verb.base}', '${verb.past}')">Vérifier</button>
+    <div class="result" id="result"></div>
+  `;
+
+  document.getElementById('tense').onchange = () => updateSentence(verb);
+  document.getElementById('form').onchange = () => updateSentence(verb);
+  updateSentence(verb);
+}
+
+function updateSentence(verb) {
+  const tense = document.getElementById('tense').value;
+  const form = document.getElementById('form').value;
+  const sentence = document.getElementById('sentence');
+
+  if (tense === 'present') {
+    if (form === 'affirmative') sentence.textContent = `I ___ ${verb.base}.`;
+    if (form === 'negative') sentence.textContent = `I do not ___ ${verb.base}.`;
+    if (form === 'interrogative') sentence.textContent = `Do I ___ ${verb.base} ?`;
+  } else {
+    if (form === 'affirmative') sentence.textContent = `I ___ ${verb.past}.`;
+    if (form === 'negative') sentence.textContent = `I did not ___ ${verb.base}.`;
+    if (form === 'interrogative') sentence.textContent = `Did I ___ ${verb.base} ?`;
+  }
+}
+
+function checkAnswer(base, past) {
+  const tense = document.getElementById('tense').value;
+  const form = document.getElementById('form').value;
+  const user = document.getElementById('answer').value.trim().toLowerCase();
+  const result = document.getElementById('result');
+
+  let correct = '';
+
+  if (tense === 'present') {
+    if (form === 'affirmative') correct = base;
+    if (form === 'negative') correct = base;
+    if (form === 'interrogative') correct = base;
+  } else {
+    if (form === 'affirmative') correct = past;
+    if (form === 'negative') correct = base;
+    if (form === 'interrogative') correct = base;
+  }
+
+  if (user === correct) {
+    result.textContent = '✅ Bonne réponse !';
+    result.style.color = 'green';
+  } else {
+    result.textContent = `❌ Faux. Réponse attendue : ${correct}`;
+    result.style.color = 'red';
+  }
+}
+</script>
+
+</body>
+</html>
